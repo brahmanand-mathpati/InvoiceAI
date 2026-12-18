@@ -1,0 +1,101 @@
+[
+  {
+    "id": "nimbus",
+    "file": "nimbus-cloud-invoice.pdf",
+    "type": "application/pdf",
+    "label": "Cloud hosting invoice",
+    "note": "Clean digital PDF. Everything adds up.",
+    "data": {
+      "vendor_name": "Nimbus Cloud Services",
+      "vendor_address": "88 Harbour Street, Suite 400, Seattle, WA 98101",
+      "invoice_number": "NCS-2026-118",
+      "invoice_date": "2026-11-03",
+      "due_date": "2026-12-03",
+      "currency": "USD",
+      "payment_terms": "Net 30",
+      "line_items": [
+        { "description": "Compute instances (November)", "quantity": 1, "unit_price": 1240.0, "amount": 1240.0, "category": "Cloud" },
+        { "description": "Object storage, 2 TB", "quantity": 2, "unit_price": 45.0, "amount": 90.0, "category": "Cloud" },
+        { "description": "Business support plan", "quantity": 1, "unit_price": 199.0, "amount": 199.0, "category": "Services" }
+      ],
+      "subtotal": 1529.0,
+      "tax": 122.32,
+      "total": 1651.32,
+      "field_confidence": { "vendor_name": 0.98, "vendor_address": 0.93, "invoice_number": 0.97, "invoice_date": 0.96, "due_date": 0.94, "currency": 0.95, "payment_terms": 0.9, "line_items": 0.92, "subtotal": 0.97, "tax": 0.95, "total": 0.98 }
+    }
+  },
+  {
+    "id": "fernway",
+    "file": "fernway-travel-receipt.png",
+    "type": "image/png",
+    "label": "Travel receipt (photo)",
+    "note": "A PNG image instead of a PDF.",
+    "data": {
+      "vendor_name": "Fernway Travel Co.",
+      "vendor_address": "12 Station Road, Bengaluru 560001",
+      "invoice_number": "TRV-55210",
+      "invoice_date": "2026-11-12",
+      "due_date": null,
+      "currency": "USD",
+      "payment_terms": "Paid by card",
+      "line_items": [
+        { "description": "Return flight BLR to SFO", "quantity": 1, "unit_price": 1180.0, "amount": 1180.0, "category": "Travel" },
+        { "description": "Hotel, 3 nights", "quantity": 3, "unit_price": 210.0, "amount": 630.0, "category": "Travel" },
+        { "description": "Airport transfer", "quantity": 1, "unit_price": 65.0, "amount": 65.0, "category": "Travel" }
+      ],
+      "subtotal": 1875.0,
+      "tax": 93.75,
+      "total": 1968.75,
+      "field_confidence": { "vendor_name": 0.95, "vendor_address": 0.86, "invoice_number": 0.92, "invoice_date": 0.9, "due_date": null, "currency": 0.88, "payment_terms": 0.8, "line_items": 0.87, "subtotal": 0.93, "tax": 0.9, "total": 0.95 }
+    }
+  },
+  {
+    "id": "copperleaf",
+    "file": "copperleaf-office-invoice.pdf",
+    "type": "application/pdf",
+    "label": "Office supplies, maths error",
+    "note": "The printed total is 30.00 too high.",
+    "data": {
+      "vendor_name": "Copperleaf Office Supplies",
+      "vendor_address": "5 Mill Lane, Pune 411001",
+      "invoice_number": "COS-7781",
+      "invoice_date": "2026-11-20",
+      "due_date": "2026-12-05",
+      "currency": "USD",
+      "payment_terms": "Net 15",
+      "line_items": [
+        { "description": "A4 printer paper, box", "quantity": 10, "unit_price": 6.5, "amount": 65.0, "category": "Office" },
+        { "description": "Ergonomic chair", "quantity": 2, "unit_price": 289.0, "amount": 578.0, "category": "Office" },
+        { "description": "LED desk lamp", "quantity": 4, "unit_price": 32.5, "amount": 130.0, "category": "Office" }
+      ],
+      "subtotal": 773.0,
+      "tax": 77.3,
+      "total": 880.3,
+      "field_confidence": { "vendor_name": 0.97, "vendor_address": 0.91, "invoice_number": 0.96, "invoice_date": 0.95, "due_date": 0.93, "currency": 0.94, "payment_terms": 0.9, "line_items": 0.93, "subtotal": 0.96, "tax": 0.94, "total": 0.97 }
+    }
+  },
+  {
+    "id": "brightline",
+    "file": "brightline-marketing-invoice.pdf",
+    "type": "application/pdf",
+    "label": "Marketing invoice, duplicate",
+    "note": "Same vendor and number as an invoice already saved.",
+    "data": {
+      "vendor_name": "Brightline Marketing",
+      "vendor_address": "220 Market Street, Mumbai 400001",
+      "invoice_number": "BLM-2041",
+      "invoice_date": "2026-10-28",
+      "due_date": "2026-11-27",
+      "currency": "USD",
+      "payment_terms": "Net 30",
+      "line_items": [
+        { "description": "Campaign management, October", "quantity": 1, "unit_price": 2400.0, "amount": 2400.0, "category": "Marketing" },
+        { "description": "Ad creative set", "quantity": 1, "unit_price": 650.0, "amount": 650.0, "category": "Marketing" }
+      ],
+      "subtotal": 3050.0,
+      "tax": 0.0,
+      "total": 3050.0,
+      "field_confidence": { "vendor_name": 0.97, "vendor_address": 0.9, "invoice_number": 0.96, "invoice_date": 0.95, "due_date": 0.92, "currency": 0.93, "payment_terms": 0.9, "line_items": 0.94, "subtotal": 0.96, "tax": 0.9, "total": 0.97 }
+    }
+  }
+]
