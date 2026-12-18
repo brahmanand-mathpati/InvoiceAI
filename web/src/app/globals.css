@@ -1,0 +1,183 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-grotesk);
+  --font-mono: var(--font-plex-mono);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* ------------------------------------------------------------------
+     THEME: change the look here. Every page reads these names.
+     Style reference: ramp.com (white page, warm near-black ink, one lime
+     accent kept for the main action, square thin-bordered panels).
+     ------------------------------------------------------------------ */
+  --brand: #e4f222;          /* lime: main buttons only. Never used as text on white. */
+  --brand-ink: #1c1b17;      /* text on the lime */
+  --ink: #1c1b17;            /* headings, body text, dark buttons, chart bars */
+  --paper: #ffffff;          /* page and panel background */
+  --sand: #f4f3ef;           /* quiet bands, table heads, selected tabs */
+  --stone: #6d6c6b;          /* secondary text (5.3:1 on white) */
+  --line: #e5e4df;           /* borders */
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-ink);
+  --secondary: var(--ink);
+  --secondary-foreground: #ffffff;
+  --muted: var(--sand);
+  --muted-foreground: var(--stone);
+  --accent: var(--sand);
+  --accent-foreground: var(--ink);
+  --destructive: #b42318;
+  --warning: #8a5300;
+  --warning-bg: #fdf3dc;
+  --success: #17703f;
+  --success-bg: #e5f3e9;
+  --border: var(--line);
+  --input: #d8d6cf;
+  --ring: var(--ink);
+  --chart-1: var(--ink);
+  --chart-2: #8a8984;
+  --chart-3: #8a5300;
+  --chart-4: #17703f;
+  --chart-5: #b8b7b1;
+  --radius: 0.375rem;
+  --sidebar: var(--sand);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--sand);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--ink);
+}
+
+.dark {
+  --ink: #f4f3ef;
+  --paper: #141412;
+  --sand: #201f1c;
+  --stone: #a3a29d;
+  --line: #2f2e2a;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: #1a1917;
+  --card-foreground: var(--ink);
+  --popover: #1a1917;
+  --popover-foreground: var(--ink);
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-ink);
+  --secondary: var(--ink);
+  --secondary-foreground: #141412;
+  --muted: var(--sand);
+  --muted-foreground: var(--stone);
+  --accent: var(--sand);
+  --accent-foreground: var(--ink);
+  --destructive: #f97066;
+  --warning: #f0b44c;
+  --warning-bg: #33260d;
+  --success: #5fca8e;
+  --success-bg: #12291b;
+  --border: var(--line);
+  --input: #3a3934;
+  --ring: var(--ink);
+  --chart-1: var(--brand);
+  --chart-2: #8a8984;
+  --chart-3: #f0b44c;
+  --chart-4: #5fca8e;
+  --chart-5: #5a5954;
+  --sidebar: var(--sand);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: var(--brand-ink);
+  --sidebar-accent: var(--sand);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--ink);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: clip; /* full-bleed bands use 100vw */
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* Figures line up in tables and totals. */
+.tabular { font-variant-numeric: tabular-nums; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.25s ease-out both; }
+/* Landing preview: fields arrive one by one, then the wrong total gets its box. Plays once. */
+.hero-step { animation: rise 0.3s ease-out both; }
+@keyframes mark { from { opacity: 0; transform: scale(1.25); } to { opacity: 1; transform: none; } }
+.hero-mark { animation: mark 0.35s ease-out 1s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .hero-step, .hero-mark { animation: none; }
+  * { transition-duration: 0s !important; }
+}
+
+/* Small mono labels with figures in boxed chips, as on the reference site. Used for data labels only. */
+.label-mono { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--muted-foreground); }
+.chip-mono { font-family: var(--font-mono); font-size: 11px; font-variant-numeric: tabular-nums; border: 1px solid var(--border); background: var(--card); color: var(--foreground); border-radius: 3px; padding: 1px 5px; }
