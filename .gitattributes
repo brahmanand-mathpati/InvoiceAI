@@ -1,0 +1,7 @@
+# Keep line endings consistent, and never touch binary files.
+* text=auto
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
