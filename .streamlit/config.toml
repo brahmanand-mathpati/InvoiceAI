@@ -1,0 +1,48 @@
+# Theme "Harbour": white work area on cool mist, a petrol-teal action colour, an ink-teal sidebar,
+# amber only for warnings.
+# Reasons are written down in DESIGN.md.
+[theme]
+base = "light"
+primaryColor = "#0C5B6D"                # the action colour: buttons, active tab, focus
+backgroundColor = "#FFFFFF"             # work area
+secondaryBackgroundColor = "#EDF3F5"    # cool mist: inputs, area behind the document
+textColor = "#14232A"
+linkColor = "#0C5B6D"
+borderColor = "#D3E0E4"                 # thin borders everywhere
+greenColor = "#1B7A4B"                  # ready / approved
+orangeColor = "#9A5B00"                 # amber: warnings only
+redColor = "#A4322B"                    # unreadable file
+blueColor = "#0C5B6D"
+violetColor = "#0C5B6D"
+font = "IBM Plex Sans:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+headingFont = "IBM Plex Sans:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+codeFont = "IBM Plex Mono:https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"
+baseFontSize = 14
+headingFontSizes = ["22px", "18px", "16px", "14px", "13px", "12px"]
+headingFontWeights = [600, 600, 600, 600, 600, 600]
+baseRadius = "6px"
+buttonRadius = "6px"
+showWidgetBorder = true
+showSidebarBorder = true
+chartCategoricalColors = ["#0C5B6D", "#52646B", "#9A5B00", "#3C97A8", "#A9BCC2"]
+dataframeHeaderBackgroundColor = "#EDF3F5"
+dataframeBorderColor = "#D3E0E4"
+paddingTop = "2rem"
+
+[theme.sidebar]
+backgroundColor = "#0B3A45"
+secondaryBackgroundColor = "#11505F"
+textColor = "#E8F3F5"
+primaryColor = "#7CD3E0"
+linkColor = "#7CD3E0"
+borderColor = "#2B6674"
+
+[server]
+maxUploadSize = 15          # MB per file. Keeps the free cloud server safe.
+enableXsrfProtection = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

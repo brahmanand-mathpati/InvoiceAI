@@ -1,0 +1,27 @@
+# --- SECRETS: never commit these ---
+.streamlit/secrets.toml
+secrets.toml
+.env
+*.key
+
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# --- Generated test data and reports (re-create with the scripts) ---
+tests/data/
+tests/results/
+
+# --- AI tool folders ---
+.claude/
+CLAUDE.md
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
