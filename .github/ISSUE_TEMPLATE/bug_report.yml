@@ -5,16 +5,6 @@ body:
   - type: markdown
     attributes:
       value: "Thanks for reporting. Please do not attach real invoices or paste API keys."
-  - type: dropdown
-    id: app
-    attributes:
-      label: Which app?
-      options:
-        - Streamlit app (project root)
-        - Web app (web/)
-        - Documentation
-    validations:
-      required: true
   - type: textarea
     id: what
     attributes:
@@ -36,7 +26,7 @@ body:
     id: env
     attributes:
       label: Environment
-      description: Operating system, browser, Python or Node version, and whether an API key was set.
+      description: Operating system, browser, Node version, and whether an API key was set.
   - type: textarea
     id: logs
     attributes:

@@ -1,6 +1,6 @@
 ## What changed
 
-<!-- One or two sentences. Which app: Streamlit, web, or docs? -->
+<!-- One or two sentences. App code, docs, or both? -->
 
 ## Why
 
@@ -8,8 +8,7 @@
 
 ## How it was tested
 
-- [ ] `pytest -q` passes (Streamlit app)
-- [ ] `npm run typecheck`, `npm run lint` and `npm run build` pass (web app)
+- [ ] `npm run typecheck`, `npm run lint` and `npm run build` pass in `web/`
 - [ ] Tried it by hand (describe below)
 
 ## Screenshots

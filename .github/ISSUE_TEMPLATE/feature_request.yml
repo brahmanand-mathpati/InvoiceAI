@@ -2,16 +2,6 @@ name: Feature request
 description: Suggest an idea or an improvement.
 labels: ["enhancement"]
 body:
-  - type: dropdown
-    id: app
-    attributes:
-      label: Which app?
-      options:
-        - Streamlit app (project root)
-        - Web app (web/)
-        - Both
-    validations:
-      required: true
   - type: textarea
     id: problem
     attributes:

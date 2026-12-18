@@ -1,20 +1,15 @@
 # --- SECRETS: never commit these ---
-.streamlit/secrets.toml
-secrets.toml
 .env
+.env.local
 *.key
 
-# --- Python ---
+# --- Python (only for the helper scripts in docs/ and web/scripts/) ---
 .venv/
 venv/
 __pycache__/
 *.pyc
 .pytest_cache/
 *.egg-info/
-
-# --- Generated test data and reports (re-create with the scripts) ---
-tests/data/
-tests/results/
 
 # --- AI tool folders ---
 .claude/

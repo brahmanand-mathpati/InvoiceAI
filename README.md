@@ -7,10 +7,9 @@
 Read invoices and receipts with AI, check every number with plain code,
 and only look at the ones that don't add up.
 
-![Python](https://img.shields.io/badge/Python-3.12-1c1b17?style=flat-square&logo=python&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-app-1c1b17?style=flat-square&logo=streamlit&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js-16-1c1b17?style=flat-square&logo=nextdotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-1c1b17?style=flat-square&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-1c1b17?style=flat-square&logo=tailwindcss&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Gemini-+%20Groq%20backup-1c1b17?style=flat-square&logo=googlegemini&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/License-MIT-e4f222?style=flat-square)](LICENSE)
 
@@ -28,17 +27,26 @@ wrong**. InvoiceAI uses the AI for reading and never for judging. Plain code rec
 the dates and looks for duplicates, and every problem is explained in one plain sentence next to the
 original file.
 
-## Two apps, one idea
+## Features
 
-| | **Streamlit app** (project root) | **Web app** ([`web/`](web/)) |
-|---|---|---|
-| **Built with** | Python, Streamlit, PyMuPDF, Tesseract OCR | Next.js 16, React 19, Tailwind 4, shadcn/ui, Recharts |
-| **AI** | Gemini reads the text taken from the file | Gemini reads the file itself; **Groq** takes over on a 429 or error |
-| **Made for** | Indian invoices (rupees, GST, lakh and crore) | Any currency, spend categories |
-| **Review** | The invoice page with amber boxes on wrong values | File preview next to a form with a confidence badge per field |
-| **Output** | Excel and CSV | CSV, JSON and a spending dashboard |
-| **Extras** | GST invoice maker with 4 PDF layouts | Time-saved counter, dark mode, mock QuickBooks button |
-| **Runs at** | `localhost:8501` | `localhost:3000` |
+- **Upload anything.** PDF, JPG or PNG, up to 4 MB each, several at once. Gemini reads the file itself, so photos and scans work too.
+- **Never stuck on a limit.** If Gemini fails or hits its free limit (HTTP 429), **Groq** takes over automatically.
+- **Checked, not trusted.** Plain code recomputes the sums, validates dates and finds duplicates.
+- **Review side by side.** The original file next to an editable form, with a High / Medium / Low confidence badge on every field. Fix a value and the warning clears at once.
+- **Invoices table.** Search, filter by status, sort, and export to CSV or JSON, safe from spreadsheet formula tricks.
+- **Dashboard.** Total spend, spend by month, category and vendor, what is waiting for review, and the time saved.
+- **Works with no key.** Click **Try a sample**: 4 bundled invoices (clean, photo, wrong total, duplicate) run without any API key.
+- **Light and dark mode, phone layout**, and a design based on a real finance website.
+
+## Built with
+
+| Part | Tools |
+|---|---|
+| App | Next.js 16 (App Router), React 19, TypeScript |
+| UI | Tailwind CSS 4, shadcn/ui, Recharts, lucide icons, Hanken Grotesk + IBM Plex Mono |
+| AI | Google Gemini (`@google/genai`), Groq as backup, Zod to validate every answer |
+| Data | The browser's localStorage. No database and no accounts |
+| Hosting | Vercel |
 
 ## What it catches
 
@@ -49,8 +57,6 @@ original file.
 | Duplicate invoice | `Possible duplicate: Brightline Marketing BLM-2041 is already saved.` |
 | Missing key fields | `Missing vendor, total.` |
 | Impossible dates | `Invoice date "20/11/26" is not a real date in YYYY-MM-DD form.` |
-| Value not on the page *(Streamlit)* | The extracted number can't be found in the document text. |
-| Poor scan *(Streamlit)* | OCR confidence is under 60 percent. |
 
 The AI is told to copy only what is printed and to leave a field **empty rather than guess**. An empty
 field is caught by the checks; an invented one would not be.
@@ -70,12 +76,11 @@ field is caught by the checks; an invented one would not be.
 
 ## Quick start
 
-### Web app
-
 Needs Node.js 20 or newer.
 
 ```powershell
-cd web
+git clone https://github.com/brahmanand-mathpati/InvoiceAI.git
+cd InvoiceAI/web
 npm install
 copy .env.example .env.local     # add GEMINI_API_KEY and, optionally, GROQ_API_KEY
 npm run dev                      # http://localhost:3000
@@ -83,41 +88,27 @@ npm run dev                      # http://localhost:3000
 
 No key yet? Click **Try a sample**. The 4 bundled samples work without any key.
 
-### Streamlit app
-
-Needs Python 3.12, plus [Tesseract](https://github.com/UB-Mannheim/tesseract/wiki) for scans and photos.
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-winget install --id UB-Mannheim.TesseractOCR -e
-copy .env.example .env           # add GEMINI_API_KEY (APP_PASSWORD is optional)
-.\.venv\Scripts\python.exe -m streamlit run app.py
-```
-
-No key yet? Open the sidebar and choose **Load sample invoices**.
-
 ### Free API keys
 
-| Key | Where | Used by |
+| Key | Where | Needed? |
 |---|---|---|
-| `GEMINI_API_KEY` | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) | both apps |
-| `GROQ_API_KEY` | [console.groq.com/keys](https://console.groq.com/keys) | web app (backup) |
+| `GEMINI_API_KEY` | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) | main AI |
+| `GROQ_API_KEY` | [console.groq.com/keys](https://console.groq.com/keys) | optional backup |
 
-Keys are read on the server only and live in git-ignored files (`.env`, `.streamlit/secrets.toml`,
-`web/.env.local`). Never commit them.
+Keys are read on the server only (`web/src/lib/extract.ts`) and live in `web/.env.local`, which is
+git-ignored. Never commit them.
 
 ## How it works
 
 ```
- upload ──> read ──> extract ──> check ──> review ──> export
-            PDF text   Gemini      plain     a person    CSV / JSON /
-            or OCR     (Groq as    code      fixes and   Excel
-                        backup)              approves
+ upload ──> extract ──> check ──> review ──> export
+            Gemini       plain     a person    CSV / JSON
+            (Groq as     code      fixes and
+             backup)               approves
 ```
 
-1. **Read.** The Streamlit app reads digital PDFs directly and uses OCR for scans, turning tilted pages upright first. The web app sends the file straight to Gemini, which can read PDFs and pictures.
-2. **Extract.** The model fills a strict schema: vendor, number, dates, currency, line items, subtotal, tax and total (the web app also adds terms and a spend category per line). Answers are validated with Pydantic (Python) or Zod (web app).
+1. **Read and extract.** The file goes to Gemini, which reads PDFs and pictures directly. The model fills a strict schema: vendor, number, dates, currency, terms, line items with a spend category, subtotal, tax and total. Every answer is validated with Zod.
+2. **Fall back.** If Gemini returns an error or its free limit (429), Groq reads the file instead.
 3. **Check.** Plain code decides the status. Nothing the model says is taken on trust.
 4. **Review.** Flagged invoices form a queue. The reason is written next to the field it concerns.
 5. **Export.** Spreadsheet exports are protected against formula injection (`=HYPERLINK(...)` in an invoice cannot run).
@@ -125,49 +116,51 @@ Keys are read on the server only and live in git-ignored files (`.env`, `.stream
 ## Project structure
 
 ```
-app.py, invoiceai/      Streamlit app: reader, extractor, checks, highlight, exporter, invoice maker
-tests/                  58 tests, a 100-invoice test-data generator, accuracy and highlight scripts
-web/                    Next.js app
+web/                    the Next.js app
   src/app/              pages (landing, upload, review, invoices, dashboard) and /api/extract
   src/lib/              AI call with fallback, checks, storage, samples, export
+  src/components/       header, badges, charts and other parts
   public/samples/       4 sample invoices: clean, photo, wrong total, duplicate
-docs/                   54-page PDF guide and the script that builds it
+docs/                   PDF guide, its screenshots and the scripts that build it
 ```
 
 ## Testing and honest status
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest -q          # Streamlit app: 58 tests, no API key needed
-cd web; npm run typecheck; npm run lint; npm run build
+cd web
+npm run typecheck
+npm run lint
+npm run build
 ```
 
 | What | Result |
 |---|---|
-| Streamlit unit and app tests | 58 pass |
-| Page boxes on 70 digital test PDFs | 100% on vendor, number, date, subtotal, tax, total |
-| Page boxes on 30 rotated or blurred scans | 97% on most fields, 87% on the date |
-| Planted wrong totals caught (10) | 10 of 10 |
-| Web app type check, lint, build | Pass |
+| Type check, lint, production build | Pass |
+| No-key mode: all 4 samples, the wrong-total and duplicate flags | Pass |
+| Bad files (wrong type, over 4 MB) get a plain message | Pass |
 | **Live AI accuracy** | **Not measured yet.** The free Gemini tier ran out of daily requests. No accuracy numbers are claimed until a real run is done. |
 
-## Deploy for free
+## Deploy for free on Vercel
 
-- **Streamlit app:** [Streamlit Community Cloud](https://share.streamlit.io). Point it at `app.py`, choose Python 3.12, paste your secrets. `packages.txt` installs Tesseract.
-- **Web app:** [Vercel](https://vercel.com/new). Set **Root Directory** to `web` and add `GEMINI_API_KEY` (and `GROQ_API_KEY`) as environment variables.
+1. Import this repository at [vercel.com/new](https://vercel.com/new).
+2. Set **Root Directory** to `web`.
+3. Add `GEMINI_API_KEY` (and `GROQ_API_KEY`) under Environment Variables.
+4. Deploy. Each visitor's invoices stay in their own browser.
 
 ## Documentation
 
 The full guide is **[docs/InvoiceAI_Documentation.pdf](docs/InvoiceAI_Documentation.pdf)**. It covers setup, every
 screen, the samples, how extraction and the checks work, the design decisions, a code reference for
-every file, troubleshooting and a 2-minute demo script.
+every file, troubleshooting and a 2-minute demo script ([web/DEMO_SCRIPT.md](web/DEMO_SCRIPT.md)).
 
 ## Limits
 
-- **Demo only.** Files are sent to Google Gemini (and Groq in the web app). Do not upload real invoices.
+- **Demo only.** Files are sent to Google Gemini (and to Groq as a backup). Do not upload real invoices.
 - English invoices only, no handwriting.
-- No user accounts or database. The Streamlit app keeps data for the session; the web app keeps it in your browser.
+- No user accounts or database. Invoices stay in your browser until you delete them.
+- Groq cannot read scanned PDFs, so the backup helps for digital PDFs and pictures only.
 - Gemini's free tier allows only a small number of requests a day.
-- The QuickBooks button in the web app is a labelled mock.
+- The QuickBooks button is a labelled mock.
 
 ## Contributing
 

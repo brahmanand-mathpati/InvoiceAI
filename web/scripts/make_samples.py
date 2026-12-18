@@ -1,8 +1,8 @@
 """Draw the 4 bundled sample invoices from src/lib/sample-invoices.json.
 
-    ..\\.venv\\Scripts\\python.exe scripts\\make_samples.py      (run from the web folder)
+    python web\\scripts\\make_samples.py
 
-Needs reportlab and pymupdf (both are in the Streamlit app's .venv). Writes the files and a
+Needs the Python libraries in docs/requirements.txt (reportlab, pymupdf). Writes the files and a
 small thumbnail of each into public/samples/. All companies are made up.
 """
 from __future__ import annotations

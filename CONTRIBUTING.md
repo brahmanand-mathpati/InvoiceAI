@@ -5,22 +5,12 @@ Thanks for your interest. Bug reports, ideas and pull requests are welcome.
 ## Before you start
 
 - For anything bigger than a small fix, open an issue first so we can agree on the approach.
-- Never commit API keys, passwords or real invoices. Use the `.env.example` files as templates;
-  `.env`, `.streamlit/secrets.toml` and `web/.env.local` are git-ignored.
-- The project has two apps. Say which one your change is for: the **Streamlit app** (project root)
-  or the **web app** (`web/`).
+- Never commit API keys, passwords or real invoices. Copy `web/.env.example` to `web/.env.local`
+  for your keys; `.env.local` is git-ignored.
 
 ## Set up
 
-**Streamlit app** (Python 3.12):
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-.\.venv\Scripts\python.exe -m streamlit run app.py
-```
-
-**Web app** (Node.js 20+):
+Needs Node.js 20 or newer.
 
 ```powershell
 cd web
@@ -28,7 +18,7 @@ npm install
 npm run dev
 ```
 
-Both apps work without an API key using the bundled samples.
+The app works without an API key: **Try a sample** uses the bundled invoices.
 
 ## Making a change
 
@@ -39,16 +29,18 @@ Both apps work without an API key using the bundled samples.
 4. Run the checks before you open the pull request:
 
    ```powershell
-   .\.venv\Scripts\python.exe -m pytest -q          # Streamlit app
-   cd web; npm run typecheck; npm run lint; npm run build   # web app
+   cd web
+   npm run typecheck
+   npm run lint
+   npm run build
    ```
 
-5. If you change the guide's content, rebuild it with `.\.venv\Scripts\python.exe docs\make_docs.py`.
+5. If you change the guide's content, rebuild it with `python docs\make_docs.py`
+   (install its libraries once with `python -m pip install -r docs\requirements.txt`).
 
 ## Style
 
-- **Python:** clear names, small functions, type hints. Messages shown to users are plain English sentences.
-- **TypeScript:** strict types, no `any`. Colours come from the variables at the top of
+- **TypeScript:** strict types, no `any`. Messages shown to users are plain English sentences. Colours come from the variables at the top of
   `web/src/app/globals.css`, never hard-coded values.
 - **Checks stay in plain code.** The AI only reads invoices. Deciding whether something is wrong is
   done by code that can be tested.

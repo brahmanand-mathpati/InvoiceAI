@@ -1,4 +1,4 @@
-"""Part 2 of the guide: the Next.js web app in web/. Imported by make_docs.py, which owns the page helpers.
+"""The chapters of the guide: the Next.js web app in web/. Imported by make_docs.py, which owns the page helpers.
 
 Facts here (limits, rules, file names, sample data) were taken from the code in web/src. Update them if it changes.
 """
@@ -8,11 +8,6 @@ def build(d):
     h1, h2, h3, p, note, bullets, code, table, img, img_row, fn, part = (
         d.h1, d.h2, d.h3, d.p, d.note, d.bullets, d.code, d.table, d.img, d.img_row, d.fn, d.part)
     mono = lambda t: f"<font name='Courier'>{t}</font>"  # noqa: E731
-
-    part("Part 2: The web app",
-         "The second version, built as a modern web app in the <font name='Courier'>web/</font> folder. Gemini reads the file "
-         "itself, Groq takes over when Gemini fails, plain code checks the numbers, and a person reviews anything doubtful. "
-         "It adds an invoice table, a spending dashboard, dark mode and a design based on a real finance website.")
 
     # ----------------------------------------------------------------------------------------------
     h1("What the web app is")
@@ -61,7 +56,7 @@ def build(d):
            ["sonner", "2.0", "The small pop-up messages (toasts), such as \"Approved\"."],
            ["lucide-react", "1.94", "The line icons."],
            ["server-only", "0.0.1", "Makes the build fail if the file that holds the API keys is ever imported into browser code."],
-           ["Python + reportlab + PyMuPDF", "(Part 1's .venv)", "Only used by " + mono("web/scripts/make_samples.py") + " to draw the 4 sample invoices."]],
+           ["Python + reportlab + PyMuPDF", "docs/requirements.txt", "Only used by " + mono("web/scripts/make_samples.py") + " to draw the 4 sample invoices."]],
           [38, 30, 106])
     h2("Where the data lives")
     p("There is no database. Invoices are saved in the browser's " + mono("localStorage") + " (a small store each website gets in "
@@ -181,8 +176,8 @@ npm install""")
     img_row([("s-nimbus.jpg", "Nimbus: clean digital PDF"), ("s-fernway.jpg", "Fernway: PNG photo")], 44)
     img_row([("s-copperleaf.jpg", "Copperleaf: total 30.00 too high"), ("s-brightline.jpg", "Brightline: duplicate BLM-2041")], 44)
     p("The files are drawn by " + mono("web/scripts/make_samples.py") + " from the same JSON, so the picture and the stored answer always agree. "
-      "It also makes the small thumbnails and the landing-page picture. Run it with Part 1's Python:")
-    code(r""".\.venv\Scripts\python.exe web\scripts\make_samples.py""")
+      "It also makes the small thumbnails and the landing-page picture. It needs Python with the libraries in " + mono("docs/requirements.txt") + ":")
+    code(r"""python web\scripts\make_samples.py""")
     h2("The 15 seeded invoices (src/lib/seed.ts)", keep_mm=70)
     p("Added on your first visit so the table and dashboard have something in them. They are marked " + mono("seed: true") +
       ", shown as <i>sample</i>, and removed with one click on the dashboard. Their warnings come from the same checks as real uploads, "

@@ -1,0 +1,6 @@
+# Python libraries for the helper scripts only (the app itself is Node.js):
+#   docs/make_docs.py, docs/web_chapters.py  build the PDF guide
+#   web/scripts/make_samples.py              draws the 4 sample invoices
+reportlab>=4.2
+pillow>=10.4
+pymupdf>=1.24
