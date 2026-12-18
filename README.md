@@ -12,6 +12,7 @@ and only look at the ones that don't add up.
 ![Next.js](https://img.shields.io/badge/Next.js-16-1c1b17?style=flat-square&logo=nextdotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-1c1b17?style=flat-square&logo=typescript&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Gemini-+%20Groq%20backup-1c1b17?style=flat-square&logo=googlegemini&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-e4f222?style=flat-square)](LICENSE)
 
 <img src="docs/img/01-landing.jpg" alt="InvoiceAI web app landing page" width="860">
 
@@ -167,3 +168,17 @@ every file, troubleshooting and a 2-minute demo script.
 - No user accounts or database. The Streamlit app keeps data for the session; the web app keeps it in your browser.
 - Gemini's free tier allows only a small number of requests a day.
 - The QuickBooks button in the web app is a labelled mock.
+
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first,
+and follow the [Code of Conduct](CODE_OF_CONDUCT.md). Found a security problem? See [SECURITY.md](SECURITY.md)
+and report it privately.
+
+## Author
+
+Built and maintained by **brahmanandmathpati**.
+
+## License
+
+Released under the [MIT License](LICENSE). You are free to use, change and share it; keep the copyright notice.
